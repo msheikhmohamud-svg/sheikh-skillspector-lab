@@ -38,7 +38,7 @@ jobs:
           run_scan() {
             sudo unshare --net -- bash -c '
               set -eu
-              test "$(ls /sys/class/net)" = lo
+              test "$(ip -o link show | wc -l)" -eq 1
               exec sudo -u "$1" env -i PATH=/usr/bin:/bin HOME="$2/isolated-home" SKILLSPECTOR_OSV_DB_PATH="$2/osv" "$2/scanner/.venv/bin/skillspector" scan --no-llm --fail-on-incomplete --fail-on-findings --format json -- "$3"
             ' _ "$(id -un)" "$RUNNER_TEMP" "$1" > "$2"
           }
